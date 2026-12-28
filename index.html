@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>30-Day Creator Content Planner — A Month of YouTube & Shorts Ideas by CreatorLab Tools</title>
+  <meta name="description" content="Turn one channel topic into a complete 30-day content plan: daily video and Shorts ideas with hooks and CTAs, weekly themes, content pillars, a batching schedule and repurposing plan. Free demo mode, bring your own Gemini or OpenAI API key." />
+  <meta name="keywords" content="content planner, 30 day content calendar, youtube content ideas, shorts ideas, creator tools, content calendar generator" />
+  <meta property="og:title" content="30-Day Creator Content Planner — Never Ask 'What Do I Post Today?' Again" />
+  <meta property="og:description" content="30 daily content ideas with hooks, formats and CTAs, weekly themes, pillars and a batching plan from one topic." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23ff0000'/%3E%3Cpath d='M40 30l35 20-35 20z' fill='white'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="30-Day Creator Content Planner home">
+      <span class="play" aria-hidden="true">▶</span>
+      <span>Creator <strong>Content Planner</strong></span>
+    </a>
+    <div class="top-actions">
+      <span id="modeBadge" class="badge">Demo mode</span>
+      <a class="buy-btn" href="PRODUCT_LINK_TBD" target="_blank" rel="noopener">Get source code — $22</a>
+      <button id="openSettings" class="btn btn-ghost" type="button">⚙ Settings / API Key</button>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <p class="eyebrow">BY CREATORLAB TOOLS</p>
+      <h1>30 days of content, <span>planned in one sitting.</span></h1>
+      <p class="sub">Your topic in — a full month of daily video and Shorts ideas with hooks, formats and CTAs, weekly themes, content pillars and a batching plan out.</p>
+          <a class="buy-btn" href="PRODUCT_LINK_TBD" target="_blank" rel="noopener">Own this tool — source code $22 one-time →</a>
+    </section>
+    <section class="panel" aria-labelledby="generatorTitle">
+      <h2 id="generatorTitle" class="sr-only">Content planner generator</h2>
+      <form id="generatorForm">
+        <div class="grid">
+          <label class="field"><span>Channel / main topic *</span>
+            <input id="topic" type="text" maxlength="120" placeholder="e.g. home workouts for busy parents" required /></label>
+          <label class="field"><span>Channel name</span>
+            <input id="channel" type="text" maxlength="80" placeholder="e.g. Fit With Sara" /></label>
+          <label class="field"><span>Niche</span>
+            <select id="niche">
+              <option>Education</option><option>Finance</option><option>Health &amp; Fitness</option>
+              <option>Tech</option><option>Motivation</option><option>Comedy</option>
+              <option>Food</option><option>Beauty</option><option>Business</option><option>Gaming</option><option>Other</option>
+            </select></label>
+          <label class="field"><span>Main goal</span>
+            <select id="goal">
+              <option>Grow subscribers</option><option>More views</option><option>Build authority</option>
+              <option>Sell a product/service</option><option>Community &amp; comments</option><option>Consistency habit</option>
+            </select></label>
+          <label class="field"><span>Posting rhythm</span>
+            <select id="rhythm">
+              <option>Daily Shorts + 2 long videos/week</option><option>Daily Shorts only</option>
+              <option>3 long videos/week + Shorts between</option><option>1 long video/week + daily Shorts</option>
+              <option>Mixed: Shorts, long, community posts</option>
+            </select></label>
+          <label class="field"><span>Start date (optional)</span>
+            <input id="startDate" type="date" /></label>
+          <label class="field"><span>Your audience</span>
+            <input id="audience" type="text" maxlength="120" placeholder="e.g. beginners, 25-40, no gym access" /></label>
+          <label class="field"><span>Tone</span>
+            <select id="tone">
+              <option>Friendly</option><option>Professional</option><option>Energetic</option>
+              <option>Calm</option><option>Bold</option><option>Funny</option>
+            </select></label>
+          <label class="field"><span>Language</span>
+            <select id="language">
+              <option>English</option><option>Bangla</option><option>Hindi</option><option>Spanish</option>
+              <option>Portuguese</option><option>Arabic</option><option>Urdu</option>
+            </select></label>
+          <label class="field field-wide"><span>Content pillars / topics you love (comma separated, optional)</span>
+            <textarea id="pillars" rows="2" maxlength="400" placeholder="e.g. quick routines, nutrition basics, mindset, gear reviews"></textarea></label>
+        </div>
+        <div class="samples" aria-label="Example plans">
+          <span>Try:</span>
+          <button type="button" class="chip" data-sample="0">Fitness channel</button>
+          <button type="button" class="chip" data-sample="1">Tech channel</button>
+          <button type="button" class="chip" data-sample="2">Finance channel</button>
+        </div>
+        <button id="generateBtn" class="btn btn-primary" type="submit">Generate 30-Day Plan →</button>
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+        <p class="fineprint">No API key? Demo mode works instantly with built-in planning formulas (English + Bangla). Add your own Gemini or OpenAI key in Settings for AI plans in all 7 languages. Your key stays in your browser.</p>
+      </form>
+    </section>
+    <section id="resultsSection" class="results hidden" aria-labelledby="resultsTitle">
+      <div class="results-head">
+        <div>
+          <h2 id="resultsTitle">Your 30-day plan</h2>
+          <p id="resultsMeta">Swap any day you don't like — a plan you actually follow beats a perfect plan you abandon.</p>
+        </div>
+        <div class="results-actions">
+          <button id="regenerate" class="btn btn-ghost" type="button">↻ Regenerate</button>
+          <button id="copyAll" class="btn btn-ghost" type="button">Copy full plan</button>
+          <button id="downloadTxt" class="btn btn-ghost" type="button">Download .txt</button>
+        </div>
+      </div>
+      <div id="results" class="pack-grid"></div>
+      <p class="fineprint">A plan improves consistency — it does not guarantee views, subscribers, or income. Check your analytics after 30 days, keep what worked, and plan the next month from real data.</p>
+    </section>
+    <section class="features">
+      <article><h3>A month, mapped day by day</h3><p>30 daily ideas with format, hook and call to action — no more staring at a blank calendar.</p></article>
+      <article><h3>Themes, pillars &amp; batching</h3><p>Weekly themes keep the month coherent, and a batching schedule shows how to film it in a few sessions.</p></article>
+      <article><h3>Your key, your control</h3><p>Bring your own Gemini or OpenAI key. No account, no subscription, no server storing your key.</p></article>
+    </section>
+    <section class="more-tools" aria-labelledby="moreToolsTitle">
+      <h2 id="moreToolsTitle">More Creator Tools</h2>
+      <p>Simple AI tools for YouTube creators — one-time payment, no subscriptions, you own the source code.</p>
+      <div class="tool-grid">
+        <a class="tool-card" href="https://creatorlabtools.gumroad.com/l/ymngmx" target="_blank" rel="noopener">
+          <strong>TubeTitle Pro</strong><span>10 YouTube titles with CTR score estimates from one topic.</span><em>Source code · $19 once →</em></a>
+        <a class="tool-card" href="https://creatorlabtools.gumroad.com/l/wuiwnt" target="_blank" rel="noopener">
+          <strong>Shorts Hook Generator</strong><span>10 scroll-stopping opening hooks for Shorts, TikTok and Reels.</span><em>Source code · $15 once →</em></a>
+        <a class="tool-card" href="https://creatorlabtools.gumroad.com/l/video-social-repurposer" target="_blank" rel="noopener">
+          <strong>Video-to-Social Repurposer</strong><span>One video into X, LinkedIn, Instagram, TikTok and newsletter posts.</span><em>Source code · $25 once →</em></a>
+      </div>
+      <p class="fineprint">Browse everything, including free downloads, at the <a href="https://creatorlabtools.gumroad.com" target="_blank" rel="noopener">CreatorLab Tools store</a>.</p>
+    </section>
+  </main>
+  <footer>
+    30-Day Creator Content Planner · A tool by
+    <a href="https://creatorlabtools.gumroad.com" target="_blank" rel="noopener">CreatorLab Tools</a>
+    · <a href="https://creatorlabtools.gumroad.com/l/ymngmx" target="_blank" rel="noopener">TubeTitle Pro</a>
+    · <a href="https://creatorlabtools.gumroad.com/l/wuiwnt" target="_blank" rel="noopener">Shorts Hook Generator</a>
+    · <a href="https://creatorlabtools.gumroad.com/l/video-social-repurposer" target="_blank" rel="noopener">Video-to-Social Repurposer</a>
+  </footer>
+  <div id="settingsModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="settingsTitle">Settings / API Key</h2>
+        <button id="closeSettings" class="icon-btn" type="button" aria-label="Close settings">×</button>
+      </div>
+      <p class="muted">Your key is saved only in this browser's localStorage and is sent directly to the provider you choose. Never share your key with anyone.</p>
+      <label class="field"><span>AI provider</span>
+        <select id="provider"><option value="gemini">Google Gemini</option><option value="openai">OpenAI</option></select></label>
+      <label class="field"><span>API key</span>
+        <span class="key-row">
+          <input id="apiKey" type="password" autocomplete="off" placeholder="Paste your API key" />
+          <button id="toggleKey" class="btn btn-ghost" type="button">Show</button>
+        </span></label>
+      <label class="field"><span>Model (advanced)</span>
+        <input id="model" type="text" autocomplete="off" />
+        <small id="modelHint">Default: gemini-2.0-flash. Change only if your provider account uses a different model.</small></label>
+      <div class="modal-actions">
+        <button id="clearKey" class="btn btn-danger-ghost" type="button">Remove key</button>
+        <button id="saveSettings" class="btn btn-primary" type="button">Save settings</button>
+      </div>
+      <p id="settingsStatus" class="status" role="status" aria-live="polite"></p>
+      <p class="fineprint">Get a Gemini key from Google AI Studio, or an OpenAI key from the OpenAI platform. Provider usage charges, if any, are billed by that provider to your account.</p>
+    </div>
+  </div>
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
